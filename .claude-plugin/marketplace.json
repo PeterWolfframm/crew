@@ -1,0 +1,5 @@
+{
+  "name": "crew",
+  "owner": { "name": "pete" },
+  "plugins": [{ "name": "crew", "source": "./plugin", "description": "Lanes (land/release), worktree hooks and build checks for repos run by the crew orchestrator" }]
+}

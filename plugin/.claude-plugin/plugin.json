@@ -1,0 +1,6 @@
+{
+  "name": "crew",
+  "version": "0.2.0",
+  "description": "Lanes (land/release), worktree hooks and the Stop-hook build checks for repos run by the crew orchestrator.",
+  "minClaudeVersion": "2.1.0"
+}

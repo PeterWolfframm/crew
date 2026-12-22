@@ -1,0 +1,18 @@
+{
+  "name": "crew",
+  "land": "dev",
+  "checks": {
+    "quick": [
+      { "name": "syntax", "cmd": ["sh", "-c", "git ls-files '*.mjs' '*.js' | while read -r f; do node --check \"$f\" || exit 1; done"], "timeoutMin": 3 }
+    ],
+    "land": [
+      { "name": "test", "cmd": ["npm", "test"], "timeoutMin": 5 }
+    ],
+    "gate": [
+      { "name": "syntax", "cmd": ["sh", "-c", "git ls-files '*.mjs' '*.js' | while read -r f; do node --check \"$f\" || exit 1; done"], "timeoutMin": 3 },
+      { "name": "test", "cmd": ["sh", "-c", "CREW_HOME=$(mktemp -d) LANES_NO_NOTIFY=1 CREW_GARDEN=off node --test {files}"], "split": "test/*.test.mjs", "timeoutMin": 5 }
+    ],
+    "note": "land: the whole suite in one go (about 20 s). gate: in parts, so a red names its file and a retry reruns only that."
+  },
+  "crew": { "maxParallel": 2 }
+}

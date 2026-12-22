@@ -1,0 +1,164 @@
+{
+  "note": "crew base routing policy. First matching rule wins; a unit with \"pin\": true keeps its model/effort. Policy (2026-11-29): Opus at medium for most work, architecture and caution included; Opus high only for bug fixes (tag bugfix, and the fix role) and extremely critical work (tag critical/security, DB roles, publish gate, AI guard, land machinery, migrations); Sonnet for seeds, docs, tests and leaf UI; never xhigh. Sonnet only at medium; Sonnet-high becomes Opus-medium (2026-11-30, models.mjs sonnetPolicy, pinned units too). A repo extends this with .claude/model-routing.json: { \"extend\": { \"<rule id>\": { \"edits\": [...], \"editsOnly\": [...] } }, \"rules\": [new rules, inserted before default], \"roles\": {...} }. Conservative policy (2026-12-01, user): no high effort anywhere (bugfix, caution, planner and fix at Opus medium); default, provenance and research on Sonnet medium; Opus medium stays for architecture/schema/contract/caution-tagged work.",
+  "rules": [
+    {
+      "id": "bugfix",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "budgetMin": 120,
+      "why": "bug fix / regression: Opus at medium (conservative policy 2026-12-01)",
+      "tags": [
+        "bugfix",
+        "bug",
+        "fix",
+        "regression",
+        "hotfix"
+      ]
+    },
+    {
+      "id": "caution",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "budgetMin": 150,
+      "why": "extremely critical, costly to undo: security, DB roles and privileges, the pool, the publish gate, the AI guard, the lanes/hooks machinery that lands and deletes worktrees, migrations",
+      "tags": [
+        "critical",
+        "security",
+        "ai-guard",
+        "db-roles",
+        "publish-gate",
+        "land-machinery"
+      ],
+      "edits": [
+        "migrations/**",
+        ".claude/hooks/**",
+        ".github/workflows/**"
+      ]
+    },
+    {
+      "id": "architecture",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "budgetMin": 150,
+      "why": "architecture / contracts / risky-but-tested work: Opus at medium; the gate and tests catch it",
+      "tags": [
+        "architecture",
+        "schema",
+        "contract",
+        "caution"
+      ]
+    },
+    {
+      "id": "tests",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "budgetMin": 90,
+      "why": "tests & verification only: property, contract, e2e and click-through checks against code that exists",
+      "tags": [
+        "clickthrough",
+        "verify",
+        "e2e"
+      ],
+      "editsOnly": [
+        "tests/**",
+        "web/tests/**",
+        "web/e2e/**",
+        "**/*.test.ts",
+        "**/*.test.mjs",
+        "**/test_*.py"
+      ]
+    },
+    {
+      "id": "provenance",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "budgetMin": 150,
+      "why": "pipeline runtime, provenance, idempotency, eval: careful work, but caught by tests and the gate",
+      "tags": [
+        "pipeline-runtime",
+        "provenance",
+        "eval"
+      ]
+    },
+    {
+      "id": "research",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "budgetMin": 150,
+      "why": "research / design spike: judgement-heavy writing, even when it only edits docs and YAML",
+      "tags": [
+        "research",
+        "design-spike"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "budgetMin": 90,
+      "why": "mechanical: seed data, docs, tests, YAML, wiring an existing pattern",
+      "tags": [
+        "mechanical",
+        "seed",
+        "docs",
+        "catalogue",
+        "codebook",
+        "tests"
+      ],
+      "editsOnly": [
+        "docs/**",
+        "README.md",
+        "**/README.md",
+        "**/*.md"
+      ]
+    },
+    {
+      "id": "ui",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "budgetMin": 120,
+      "why": "leaf UI on an existing API contract",
+      "tags": [
+        "ui",
+        "web"
+      ],
+      "editsOnly": [
+        "web/**"
+      ]
+    },
+    {
+      "id": "default",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "budgetMin": 120,
+      "why": "default feature work: Sonnet at medium (conservative policy 2026-12-01)"
+    }
+  ],
+  "roles": {
+    "planner": {
+      "model": "claude-opus-5-5",
+      "effort": "medium"
+    },
+    "fix": {
+      "model": "claude-opus-5-5",
+      "effort": "medium"
+    },
+    "explore-subagent": {
+      "model": "claude-haiku-5-5"
+    },
+    "verifier": {
+      "model": "claude-sonnet-5-5"
+    },
+    "watch": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium"
+    },
+    "triage": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium"
+    },
+    "away": {
+      "model": "claude-haiku-5-5"
+    }
+  }
+}
